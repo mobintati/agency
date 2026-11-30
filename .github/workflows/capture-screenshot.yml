@@ -19,16 +19,20 @@ jobs:
           node-version: 20
 
       - name: Install dependencies
-        run: npm install --legacy-peer-deps
+        run: npm ci --legacy-peer-deps
+
+      - name: Build Agency website
+        run: npm run build
 
       - name: Install Playwright
         run: |
           npm install --no-save playwright
           npx playwright install --with-deps chromium
 
-      - name: Capture deployed website
+      - name: Capture local production build
         run: |
           mkdir -p public/screenshots
+          npm run preview -- --host 127.0.0.1 > /tmp/vite-preview.log 2>&1 &
           node --input-type=module <<'EOF'
           import { chromium } from 'playwright';
 
@@ -38,10 +42,26 @@ jobs:
             deviceScaleFactor: 1
           });
 
-          await page.goto('https://agency-cau7djoul-mobin25.vercel.app', {
-            waitUntil: 'networkidle',
-            timeout: 120000
-          });
+          let ready = false;
+          for (let attempt = 0; attempt < 30; attempt++) {
+            try {
+              await page.goto('http://127.0.0.1:4173', {
+                waitUntil: 'networkidle',
+                timeout: 10000
+              });
+              ready = true;
+              break;
+            } catch {
+              await new Promise(resolve => setTimeout(resolve, 2000));
+            }
+          }
+
+          if (!ready) {
+            console.error('Vite preview did not become ready.');
+            await browser.close();
+            process.exit(1);
+          }
+
           await page.screenshot({
             path: 'public/screenshots/agency.png',
             fullPage: true
@@ -55,5 +75,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/screenshots/agency.png
-          git commit -m "Add Agency website screenshot" || echo "No changes to commit"
+          git commit -m "Fix Agency README screenshot" || echo "No changes to commit"
           git push
