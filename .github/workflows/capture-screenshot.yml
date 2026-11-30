@@ -73,6 +73,12 @@ jobs:
           await browser.close();
           EOF
 
+      - name: Upload screenshot for verification
+        uses: actions/upload-artifact@v4
+        with:
+          name: agency-screenshot-preview
+          path: public/screenshots/agency.png
+
       - name: Commit screenshot
         run: |
           git config user.name "github-actions[bot]"
