@@ -5,6 +5,10 @@ A modern, responsive landing page for a web design agency, built with React and 
 **Live Demo:** https://agency-cau7djoul-mobin25.vercel.app  
 **Repository:** https://github.com/mobintati/agency
 
+## Preview
+
+![Agency Website Screenshot](public/screenshots/agency.png)
+
 ## Overview
 
 Agency is a front-end project focused on presenting a digital agency through a clean layout and a polished user interface. The page is designed to provide a clear overview of the agency and its services while adapting to different screen sizes.
