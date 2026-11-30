@@ -2,6 +2,9 @@ name: Capture Agency Screenshot
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/capture-screenshot.yml'
 
 permissions:
   contents: write
