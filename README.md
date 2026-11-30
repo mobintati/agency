@@ -7,7 +7,7 @@ A modern, responsive landing page for a web design agency, built with React and 
 
 ## Preview
 
-![Agency Website Screenshot](public/screenshots/agency.png)
+![Agency Website Screenshot](https://raw.githubusercontent.com/mobintati/agency/main/public/screenshots/agency.png?v=31c41835)
 
 ## Overview
 
