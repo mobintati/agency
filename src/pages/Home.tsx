@@ -205,7 +205,7 @@ const Home = () => {
                         })}
                     </div>
                 </div>
-                <div>
+                <div className="max-sm:hidden">
                     <Consulting />
                 </div>
                 <div>

@@ -16,7 +16,7 @@ const Footer = () => {
                 <div className='lg:pr-25 max-lg:hidden '>
                     <div className='pr-3 space-y-0 '>
                         <h1 className='text-xl lg:pr-5 pt-[7px]'>پیوندها</h1>
-                        <div className='flex-col flex'> 
+                        <div className='flex-col flex'>
                             <Link className='hover:bg-[#ECDAFF] px-2 py-[5px] rounded-xl pr-3  text-center' to={'/'}>صفحه اصلی</Link>
                             <Link className='hover:bg-[#ECDAFF] px-2 py-[5px] rounded-xl text-center' to={'./pages/portfolio'}>نمونه کار</Link>
                             <Link className='hover:bg-[#ECDAFF] px-2 py-[5px] rounded-xl text-center' to={'./pages/about'}>درباره ما</Link>
@@ -25,21 +25,16 @@ const Footer = () => {
                 </div>
             </div>
             <div className='flex lg:pl-25 lg:pt-2 max-lg:flex-col max-lg:justify-center lg:items-center max-lg:gap-y-3  '>
-                <div className=' 
-                
-                
-                space-y-2 lg:pr-9 lg:pl-35 '>
+                <div className=' space-y-2 lg:pr-9 lg:pl-35 '>
                     <h1 className='text-center'>راه های ارتباطی</h1>
-                    <p className='text-xs text-[#6A6A6A] lg:pt-2'>شماره تماس:09382546001</p>
-                    <p className='text-xs text-[#6A6A6A] lg:pt-2'>آدرس دفتر: تهران- لویزان- خیابان<br /> شعبانلو- پلاک 24- واحد 1- شرکت رهام<br /> روز های غیر تعطیل از ساعت 9 تا 16 </p>
-
-
-
-
+                    <div className='max-lg:flex max-lg:flex-col max-lg:justify-center max-lg:items-center'>
+                        <p className='text-xs text-[#6A6A6A] lg:pt-2'>شماره تماس:09382546001</p>
+                        <p className='text-xs text-[#6A6A6A] lg:pt-2'>آدرس دفتر: تهران- لویزان- خیابان<br /> شعبانلو- پلاک 24- واحد 1- شرکت رهام<br /> روز های غیر تعطیل از ساعت 9 تا 16 </p>
+                    </div>
                 </div>
                 <div className='pb-3'>
-                    <div className=''>
-                        <h1 className='text-xl lg:pr-5'>نمادهای الکترونیک</h1>
+                    <div className='max-lg:flex max-lg:justify-center'>
+                        <h1 className='text-xl  lg:pr-5'>نمادهای الکترونیک</h1>
                     </div>
                     <div className='flex'>
                         <img className='w-20' src="/picture/footerimg.png" alt="" />
